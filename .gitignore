@@ -1,0 +1,39 @@
+﻿node_modules/
+.DS_Store
+
+# local backups and working files
+*.lightbackup
+*.beforedetail
+index.original.html
+experience-section.original.js
+pasted-image-*.png
+
+# raw source photos (the site uses the processed files in assets/)
+Image (10).jpg
+Image (11).jpg
+Confident Man in Black Three-Piece Suit.png
+assets/hero-portrait-color-prev.png
+assets/hero-portrait-color.png
+assets/hero-portrait-dark.png
+assets/hero-portrait-light.png
+assets/hero-portrait-lit.png
+assets/hero-portrait.png
+assets/headshot*.png
+assets/hero_portrait.png
+
+# unused template files
+flex-carousel.js
+FlexCarousel.*
+works-wheel.js
+ScrollExpandMedia.tsx
+
+# unused template assets
+Landing Page Assest/
+Project Images/
+assets/solar_app_bg.png
+assets/about_bg.*
+assets/about_paper_*.png
+assets/about_media.jpg
+assets/about_editorial_art.jpg
+assets/about_floating_light.png
+.agents/

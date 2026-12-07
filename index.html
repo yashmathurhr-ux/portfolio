@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark" style="color-scheme: dark;">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Yash Life — Yash Mathur, HR Professional Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta name="theme-color" content="#0D0D0D">
+  <meta name="description" content="Portfolio of Yash Mathur, an HR professional experienced in HR operations, recruitment, payroll, employee engagement and compliance.">
+
+  <!-- Tailwind CSS v3 with Plugins -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              black: '#0D0D0D',
+              dark: '#141414',
+              gray: '#7A7A7A',
+              light: '#F8F9FA',
+              border: '#E5E5E5'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #0D0D0D;
+      color: #F2F2F2;
+      overflow-x: clip;
+    }
+
+    ::selection {
+      background: #fff;
+      color: #000;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* ============================================================
+       EXPERIENCE HORIZONTAL SPATIAL CANVAS
+       ============================================================ */
+    #exp-horizontal-stage {
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+    }
+    .exp-panel {
+      will-change: transform, opacity;
+    }
+    .exp-date-bg {
+      will-change: transform;
+    }
+    @keyframes expLivingFlow {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .exp-living-flow {
+      animation: expLivingFlow 4.5s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #experience {
+        height: auto !important;
+      }
+      #exp-sticky-viewport {
+        position: relative !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      #exp-horizontal-stage {
+        flex-direction: column !important;
+        width: 100% !important;
+        transform: none !important;
+      }
+      .exp-panel {
+        width: 100% !important;
+        padding-top: 5rem !important;
+        padding-bottom: 5rem !important;
+      }
+      .exp-living-flow {
+        animation: none !important;
+      }
+    }
+
+    #project-modal {
+      transition: opacity 380ms cubic-bezier(0.16, 1, 0.3, 1), backdrop-filter 380ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #project-modal-card {
+      transition: transform 440ms cubic-bezier(0.16, 1, 0.3, 1), opacity 360ms cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* ============================================================
+       EDITORIAL HERO TITLE
+       ============================================================ */
+    .metallic-title {
+      display: inline-block;
+      background: linear-gradient(180deg, #FFFFFF 0%, #D4D4D4 35%, #8E8E8E 70%, #4A4A4A 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .footer-metallic-title {
+      background: linear-gradient(180deg, #FFFFFF 0%, #a8a8a8 50%, #444444 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      transition: filter 0.3s ease;
+    }
+    .footer-metallic-title:hover {
+      filter: brightness(1.2);
+    }
+
+    /* Portrait gradient mask so bottom of the portrait fades into the background */
+    .hero-portrait-mask {
+      mask-image: linear-gradient(to bottom, black 93%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, black 93%, transparent 100%);
+    }
+
+    .hero-backlight {
+      transform: scale(var(--gs, 1));
+      opacity: var(--go, 1);
+      will-change: transform, opacity;
+      left: -12%; right: -12%; top: 5%; bottom: -10%;
+      background: radial-gradient(ellipse 50% 50% at 50% 48%, rgba(255,255,255,0.30) 0%, rgba(255,255,255,0.12) 45%, rgba(255,255,255,0) 100%);
+    }
+    @media (min-width: 768px) {
+      .hero-backlight { left: -45%; right: -45%; }
+    }
+    .hero-portrait-img {
+      /* shadow values are driven by the scroll animation script (--sx, --sy, --sb); defaults match the static look */
+      filter: drop-shadow(0 0 2px rgba(255,255,255,0.28)) drop-shadow(0 0 14px rgba(255,255,255,0.14)) drop-shadow(0 0 38px rgba(255,255,255,0.10)) drop-shadow(0 0 28px rgba(0,0,0,1)) drop-shadow(0 0 48px rgba(0,0,0,0.9)) drop-shadow(var(--sx, 30px) var(--sy, 38px) calc(30px + var(--sb, 0) * 22px) rgba(0,0,0,1));
+    }
+
+    /* ============ Detail additions: reveal, marquee, stats, lifecycle ============ */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); transition-delay: var(--rd, 0ms); }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .marquee-track { animation: none !important; } }
+
+    .marquee { overflow: hidden; border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08); background: linear-gradient(90deg, #0D0D0D, #141414 50%, #0D0D0D); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+    .marquee-track { display: flex; width: max-content; animation: marqueeMove 38s linear infinite; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marqueeMove { to { transform: translateX(-50%); } }
+
+    .stat-card { position: relative; border: 1px solid rgba(255,255,255,0.1); background: linear-gradient(160deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015)); border-radius: 28px; padding: 28px; overflow: hidden; transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), border-color 0.3s ease; }
+    .stat-card::after { content: ""; position: absolute; inset: auto -20% -60% -20%; height: 70%; background: radial-gradient(ellipse at center, rgba(255,255,255,0.10), transparent 70%); pointer-events: none; }
+    .stat-card:hover { transform: translateY(-6px); border-color: rgba(255,255,255,0.3); }
+
+    .life-step { position: relative; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); border-radius: 24px; padding: 24px; transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), border-color 0.3s ease, background 0.3s ease; }
+    .life-step:hover { transform: translateY(-5px); border-color: rgba(255,255,255,0.28); background: rgba(255,255,255,0.06); }
+    .life-no { font-size: 3.2rem; line-height: 1; font-weight: 900; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.35); }
+
+    .section-kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 10px; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: #a3a3a3; }
+    .section-kicker::before { content: ""; width: 28px; height: 1px; background: rgba(255,255,255,0.4); }
+    /* Dark form controls (overrides the Tailwind forms plugin defaults) */
+    #contact-form input[type="text"],
+    #contact-form input[type="email"],
+    #contact-form select,
+    #contact-form textarea {
+      background-color: #1f1f1f;
+      color: #f2f2f2;
+      border-color: rgba(255,255,255,0.15);
+    }
+    #contact-form ::placeholder { color: #8a8a8a; }
+    #contact-form button[type="submit"] { background-color: #fff; color: #000; }
+    #contact-form button[type="submit"]:hover { background-color: #e5e5e5; }
+
+    .circle-btn {
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, background-color 0.25s ease;
+    }
+    .circle-btn:hover {
+      border-color: #fff;
+      transform: scale(1.08);
+      background-color: rgba(255,255,255,0.08);
+    }
+
+    /* Accordion transition styles */
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, margin 0.3s ease;
+      opacity: 0;
+    }
+    .accordion-item.active .accordion-content {
+      max-height: 250px;
+      opacity: 1;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body class="antialiased text-neutral-100 bg-[#0D0D0D]">
+
+  <!-- Notification Toast Container -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- BEGIN: Navigation Header -->
+  <header class="relative z-40 bg-[#0D0D0D] transition-all duration-300 w-full pt-6 pb-4 px-6 md:px-14 max-w-[1400px] mx-auto flex items-center justify-between" data-purpose="site-navigation">
+    <!-- Brand Wordmark -->
+    <a class="group flex items-center gap-2.5 text-white" href="#home" aria-label="Yash Life, home">
+      <svg class="w-9 h-9 shrink-0 transition-transform duration-300 group-hover:rotate-[-8deg] group-hover:scale-110" viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="yl-hg" x1="14" y1="12" x2="50" y2="54" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#9A9A9A"/></linearGradient></defs><circle cx="32" cy="32" r="30" stroke="url(#yl-hg)" stroke-width="2"/><path d="M19 17 L32 34 L45 17" stroke="url(#yl-hg)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 34 V47 H46" stroke="url(#yl-hg)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="49.5" cy="47" r="2.2" fill="#FFFFFF"/></svg>
+      <span class="flex flex-col leading-none"><span class="font-extrabold text-lg tracking-tight">YASH LIFE</span><span class="mt-1 text-[8px] font-semibold tracking-[0.3em] text-neutral-400">HR PORTFOLIO</span></span>
+    </a>
+
+
+    <!-- Center Navigation Links -->
+    <nav class="hidden md:flex items-center gap-1 p-1 bg-[#181818]/95 border border-white/10 rounded-full shadow-sm text-xs font-semibold tracking-wider text-neutral-400">
+      <a id="nav-home" class="nav-link px-4 py-2 rounded-full border border-white/15 text-white hover:border-white/60 transition whitespace-nowrap" href="#home">HOME</a>
+      <a id="nav-about" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-white/20 hover:text-white transition whitespace-nowrap" href="#about">ABOUT ME</a>
+      <a id="nav-experience" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-white/20 hover:text-white transition whitespace-nowrap" href="#experience">EXPERIENCE</a>
+      <a id="nav-projects" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-white/20 hover:text-white transition whitespace-nowrap" href="#projects">HIGHLIGHTS</a>
+      <a id="nav-services" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-white/20 hover:text-white transition whitespace-nowrap" href="#services">SKILLS</a>
+    </nav>
+
+    <!-- Right Social Links -->
+    <div class="flex items-center gap-1.5 md:gap-2 p-1.5 bg-[#181818]/95 border border-white/10 rounded-full shadow-sm">
+      <!-- LinkedIn -->
+      <a class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/10 transition text-neutral-300 hover:text-white" href="https://www.linkedin.com/in/yash-mathur-8aa744281" target="_blank" rel="noopener" title="LinkedIn">
+        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+      </a>
+
+      <!-- Instagram -->
+      <a class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/10 transition text-neutral-300 hover:text-white" href="https://www.instagram.com/yashx0x0_" target="_blank" rel="noopener" title="Instagram">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect height="18" rx="5" ry="5" width="18" x="3" y="3"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+      </a>
+
+      <!-- Email -->
+      <a class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/10 transition text-neutral-300 hover:text-white" href="mailto:yashmathurhr@gmail.com" title="Email">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </a>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Open Menu" class="md:hidden w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/10 transition text-neutral-300 ml-1">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="4" x2="20" y1="7" y2="7"></line><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="17" y2="17"></line></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 flex justify-end">
+    <div id="mobile-drawer-content" class="w-4/5 max-w-sm bg-[#161616] h-full p-8 flex flex-col justify-between transform translate-x-full transition-transform duration-300 shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between pb-6 border-b border-white/10">
+          <span class="flex items-center gap-2 font-extrabold text-lg tracking-tight"><img src="assets/logo.svg" alt="" class="w-7 h-7">YASH LIFE</span>
+          <button onclick="toggleMobileMenu()" class="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-neutral-300 hover:border-white/60">
+            ✕
+          </button>
+        </div>
+        <nav class="flex flex-col gap-4 mt-8 text-base font-bold tracking-wider">
+          <a onclick="toggleMobileMenu()" href="#home" class="py-2 border-b border-white/10 hover:text-neutral-300">HOME</a>
+          <a onclick="toggleMobileMenu()" href="#about" class="py-2 border-b border-white/10 hover:text-neutral-300">ABOUT ME</a>
+          <a onclick="toggleMobileMenu()" href="#experience" class="py-2 border-b border-white/10 hover:text-neutral-300">EXPERIENCE</a>
+          <a onclick="toggleMobileMenu()" href="#projects" class="py-2 border-b border-white/10 hover:text-neutral-300">HIGHLIGHTS</a>
+          <a onclick="toggleMobileMenu()" href="#services" class="py-2 border-b border-white/10 hover:text-neutral-300">SKILLS</a>
+          <a href="https://www.instagram.com/yashx0x0_" target="_blank" rel="noopener" class="py-2 border-b border-white/10 hover:text-neutral-300">INSTAGRAM</a>
+          <a onclick="toggleMobileMenu(); openContactModal();" href="javascript:void(0)" class="py-2 text-white hover:underline">CONTACT</a>
+        </nav>
+      </div>
+      <div class="pt-6 border-t border-white/10">
+        <p class="text-xs uppercase tracking-widest text-neutral-400 mb-3">YASH LIFE &middot; YASH MATHUR</p>
+        <p class="text-xs text-neutral-400">HR Professional</p>
+      </div>
+    </div>
+  </div>
+  <!-- END: Navigation -->
+
+  <!-- BEGIN: Hero Section -->
+  <main class="relative max-w-[1400px] mx-auto px-6 md:px-14 pt-6 md:pt-12 pb-20 overflow-hidden" data-purpose="hero-section" id="home">
+    <!-- Big Title Header -->
+    <div class="text-center w-full mb-6 md:mb-10 relative z-0 select-none">
+      <h1 id="hero-title" class="text-[9.5vw] md:text-[8rem] lg:text-[9.5rem] font-extrabold uppercase leading-[0.85] tracking-tight">
+        <span class="block">
+          <span class="text-white">MEET</span>
+        </span>
+        <span class="block">
+          <span class="metallic-title">YASH MATHUR</span>
+        </span>
+      </h1>
+    </div>
+
+    <!-- Center Portrait & Symmetrical Content Grid -->
+    <div class="relative grid grid-cols-1 md:grid-cols-12 items-center -mt-6 md:-mt-[112px]">
+
+      <!-- Left Column: role & arrow -->
+      <div class="md:col-span-3 flex flex-col items-start md:items-start pl-2 md:pl-6 order-2 md:order-1 pt-6 md:pt-0">
+        <span class="text-xs font-bold tracking-wider uppercase text-neutral-200 mb-6">HR PROFESSIONAL · JAIPUR</span>
+        <a class="circle-btn w-14 h-14 md:w-16 md:h-16 border-white/15" href="#about" aria-label="Scroll to About Section">
+          <svg class="w-5 h-5 text-neutral-200 transform rotate-45" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Center Column: black and white portrait in front of the title (static) -->
+      <div class="md:col-span-6 flex justify-center order-1 md:order-2 relative z-10 mt-2 md:mt-0">
+        <div class="relative w-[300px] md:w-[470px] aspect-[922/1050]">
+          <!-- soft backlight so the dark suit reads against the dark page -->
+          <div class="hero-backlight absolute pointer-events-none"></div>
+          <!-- mask area is larger than the photo so the soft shadow is never clipped to a box -->
+          <div class="absolute flex items-end justify-center hero-portrait-mask" style="inset: -150px -240px 0 -240px; padding: 150px 240px 0; box-sizing: border-box;">
+            <img src="assets/hero-portrait-main.png"
+                 alt="Yash Mathur, HR Professional"
+                 class="hero-portrait-img w-full h-full object-contain object-bottom pointer-events-none select-none">
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: pitch and specialties -->
+      <div class="md:col-span-3 flex flex-col items-start md:items-end text-left order-3 pt-6 md:pt-0 pr-2 md:pr-6 space-y-10">
+        <p class="text-[11px] md:text-xs uppercase font-medium leading-relaxed tracking-wider text-neutral-300 max-w-[220px] text-left">
+          BUILDING PEOPLE-FIRST WORKPLACES THROUGH STRATEGIC HR, RECRUITMENT AND ENGAGEMENT.
+        </p>
+
+        <div class="flex flex-col space-y-3 text-[11px] md:text-xs font-semibold tracking-widest text-neutral-400 uppercase">
+          <a href="#services" onclick="selectService(0)" class="hover:text-white hover:translate-x-1 md:hover:-translate-x-1 transition-all inline-flex items-center gap-1.5">
+            <span>HR OPERATIONS</span>
+          </a>
+          <a href="#services" onclick="selectService(1)" class="hover:text-white hover:translate-x-1 md:hover:-translate-x-1 transition-all inline-flex items-center gap-1.5">
+            <span>RECRUITMENT</span>
+          </a>
+          <a href="#services" onclick="selectService(2)" class="hover:text-white hover:translate-x-1 md:hover:-translate-x-1 transition-all inline-flex items-center gap-1.5 font-bold text-white">
+            <span>STRATEGY &amp; COMPLIANCE</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+  <!-- END: Hero Section -->
+  <!-- BEGIN: Skills marquee + results strip -->
+  <div class="marquee" aria-label="Areas of expertise">
+    <div class="marquee-track">
+      <div class="flex">
+        <span class="flex items-center gap-8 px-8 py-5 text-xs md:text-sm font-bold tracking-[0.28em] uppercase text-neutral-300 whitespace-nowrap">HR OPERATIONS<span class="w-1.5 h-1.5 rounded-full bg-white/40"></span></span>
+        <span class="flex items-center gap-8 px-8 py-5 text-xs md:text-sm font-bold tracking-[0.28em] uppercase text-neutral-300 whitespace-nowrap">RECRUITMENT<span class="w-1.5 h-1.5 rounded-full bg-white/40"></span></span>
+        <span class="flex items-center gap-8 px-8 py-5 text-xs md:text-sm font-bold tracking-[0.28em] uppercase text-neutral-300 whitespace-nowrap">PAYROLL COORDINATION<span class="w-1.5 h-1.5 rounded-full bg-white/40"></span></span>
+        <span class="flex items-center gap-8 px-8 py-5 text-xs md:text-sm font-bold tracking-[0.28em] uppercase text-neutral-300 whitespace-nowrap">ONBOARDING<span class="w-1.5 h-1.5 rounded-full bg-white/40"></span></span>
+        <span class="flex items-center gap-8 px-8 py-5 text-xs md:text-sm font-bold tracking-[0.28em] uppercase text-neutral-300 whitespace-nowrap">BACKGROUND VERIFICATION<span class="w-1.5 h-1.5 rounded-full bg-white/40"></span></span>
+        <span class="flex items-center gap-8 px-8 py-5 text-xs md:text-sm font-bold tracking-[0.28em] uppercase text-neutral-300 whitespace-nowrap">EMPLOYEE ENGAGEMENT<span class="w-1.5 h-1.5 rounded-full bg-white/40"></span></span>
+        <span class="flex items-center gap-8 px-8 py-5 text-xs md:text-sm font-bold tracking-[0.28em] uppercase text-neutral-300 whitespace-nowrap">PERFORMANCE MANAGEMENT<span class="w-1.5 h-1.5 rounded-full bg-white/40"></span></span>
+        <span class="flex items-center gap-8 px-8 py-5 text-xs md:text-sm font-bold tracking-[0.28em] uppercase text-neutral-300 whitespace-nowrap">WORKFORCE PLANNING<span class="w-1.5 h-1.5 rounded-full bg-white/40"></span></span>
+        <span class="flex items-center gap-8 px-8 py-5 text-xs md:text-sm font-bold tracking-[0.28em] uppercase text-neutral-300 whitespace-nowrap">LABOUR-LAW COMPLIANCE<span class="w-1.5 h-1.5 rounded-full bg-white/40"></span></span>
+        <span class="flex items-center gap-8 px-8 py-5 text-xs md:text-sm font-bold tracking-[0.28em] uppercase text-neutral-300 whitespace-nowrap">TRAINING NEEDS<span class="w-1.5 h-1.5 rounded-full bg-white/40"></span></span>
+        <span class="flex items-center gap-8 px-8 py-5 text-xs md:text-sm font-bold tracking-[0.28em] uppercase text-neutral-300 whitespace-nowrap">HR ANALYTICS<span class="w-1.5 h-1.5 rounded-full bg-white/40"></span></span>
+      </div>
+      <div class="flex" aria-hidden="true">
+        <span class="flex items-center gap-8 px-8 py-5 text-xs md:text-sm font-bold tracking-[0.28em] uppercase text-neutral-300 whitespace-nowrap">HR OPERATIONS<span class="w-1.5 h-1.5 rounded-full bg-white/40"></span></span>
+        <span class="flex items-center gap-8 px-8 py-5 text-xs md:text-sm font-bold tracking-[0.28em] uppercase text-neutral-300 whitespace-nowrap">RECRUITMENT<span class="w-1.5 h-1.5 rounded-full bg-white/40"></span></span>
+        <span class="flex items-center gap-8 px-8 py-5 text-xs md:text-sm font-bold tracking-[0.28em] uppercase text-neutral-300 whitespace-nowrap">PAYROLL COORDINATION<span class="w-1.5 h-1.5 rounded-full bg-white/40"></span></span>
+        <span class="flex items-center gap-8 px-8 py-5 text-xs md:text-sm font-bold tracking-[0.28em] uppercase text-neutral-300 whitespace-nowrap">ONBOARDING<span class="w-1.5 h-1.5 rounded-full bg-white/40"></span></span>
+        <span class="flex items-center gap-8 px-8 py-5 text-xs md:text-sm font-bold tracking-[0.28em] uppercase text-neutral-300 whitespace-nowrap">BACKGROUND VERIFICATION<span class="w-1.5 h-1.5 rounded-full bg-white/40"></span></span>
+        <span class="flex items-center gap-8 px-8 py-5 text-xs md:text-sm font-bold tracking-[0.28em] uppercase text-neutral-300 whitespace-nowrap">EMPLOYEE ENGAGEMENT<span class="w-1.5 h-1.5 rounded-full bg-white/40"></span></span>
+        <span class="flex items-center gap-8 px-8 py-5 text-xs md:text-sm font-bold tracking-[0.28em] uppercase text-neutral-300 whitespace-nowrap">PERFORMANCE MANAGEMENT<span class="w-1.5 h-1.5 rounded-full bg-white/40"></span></span>
+        <span class="flex items-center gap-8 px-8 py-5 text-xs md:text-sm font-bold tracking-[0.28em] uppercase text-neutral-300 whitespace-nowrap">WORKFORCE PLANNING<span class="w-1.5 h-1.5 rounded-full bg-white/40"></span></span>
+        <span class="flex items-center gap-8 px-8 py-5 text-xs md:text-sm font-bold tracking-[0.28em] uppercase text-neutral-300 whitespace-nowrap">LABOUR-LAW COMPLIANCE<span class="w-1.5 h-1.5 rounded-full bg-white/40"></span></span>
+        <span class="flex items-center gap-8 px-8 py-5 text-xs md:text-sm font-bold tracking-[0.28em] uppercase text-neutral-300 whitespace-nowrap">TRAINING NEEDS<span class="w-1.5 h-1.5 rounded-full bg-white/40"></span></span>
+        <span class="flex items-center gap-8 px-8 py-5 text-xs md:text-sm font-bold tracking-[0.28em] uppercase text-neutral-300 whitespace-nowrap">HR ANALYTICS<span class="w-1.5 h-1.5 rounded-full bg-white/40"></span></span>
+      </div>
+    </div>
+  </div>
+
+  <section class="max-w-[1400px] mx-auto px-6 md:px-14 pt-16 md:pt-24 pb-10" data-purpose="results-strip" id="results">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+      <div>
+        <span class="section-kicker">RESULTS</span>
+        <h2 class="mt-4 text-3xl md:text-5xl font-black uppercase tracking-tight text-neutral-100 leading-[0.95]">NUMBERS THAT<br>MATTER</h2>
+      </div>
+      <p class="text-xs uppercase font-medium tracking-wider text-neutral-400 max-w-sm leading-relaxed">MEASURABLE OUTCOMES FROM THE HR ROLES I HAVE HELD, FROM EMPLOYEE SATISFACTION TO RETENTION.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="stat-card reveal" style="--rd: 0ms">
+        <div class="text-6xl md:text-7xl font-black tracking-tight text-white"><span data-count="80">80</span><span class="text-3xl md:text-4xl text-neutral-400">%</span></div>
+        <div class="mt-3 text-sm font-bold uppercase tracking-widest text-neutral-200">Employee satisfaction</div>
+        <p class="mt-2 text-xs text-neutral-400 leading-relaxed">Increase delivered through HR initiatives at ClassMonitor, while optimising recruitment and team productivity.</p>
+        <div class="mt-5 h-[3px] rounded-full bg-white/10 overflow-hidden"><div class="stat-bar h-full bg-white rounded-full" data-w="80" style="width:0%; transition: width 1.6s cubic-bezier(0.16,1,0.3,1)"></div></div>
+      </div>
+      <div class="stat-card reveal" style="--rd: 120ms">
+        <div class="text-6xl md:text-7xl font-black tracking-tight text-white"><span data-count="85">85</span><span class="text-3xl md:text-4xl text-neutral-400">%</span></div>
+        <div class="mt-3 text-sm font-bold uppercase tracking-widest text-neutral-200">Employee retention</div>
+        <p class="mt-2 text-xs text-neutral-400 leading-relaxed">Improvement achieved at Infovices Technology and again at DotStark Technology through engagement and streamlined HR processes.</p>
+        <div class="mt-5 h-[3px] rounded-full bg-white/10 overflow-hidden"><div class="stat-bar h-full bg-white rounded-full" data-w="85" style="width:0%; transition: width 1.6s cubic-bezier(0.16,1,0.3,1)"></div></div>
+      </div>
+      <div class="stat-card reveal" style="--rd: 240ms">
+        <div class="text-6xl md:text-7xl font-black tracking-tight text-white"><span data-count="3">3</span><span class="text-3xl md:text-4xl text-neutral-400">&nbsp;ROLES</span></div>
+        <div class="mt-3 text-sm font-bold uppercase tracking-widest text-neutral-200">Across tech and business</div>
+        <p class="mt-2 text-xs text-neutral-400 leading-relaxed">HR Generalist, IT HR Executive and HR Generalist, from 2023 to today, covering hiring through exit.</p>
+        <div class="mt-5 h-[3px] rounded-full bg-white/10 overflow-hidden"><div class="stat-bar h-full bg-white rounded-full" data-w="100" style="width:0%; transition: width 1.6s cubic-bezier(0.16,1,0.3,1)"></div></div>
+      </div>
+    </div>
+  </section>
+  <!-- END: Skills marquee + results strip -->
+
+
+  <!-- BEGIN: About Section (ScrollExpandMedia Component) -->
+  <section class="relative w-full bg-[#0D0D0D] text-white" id="about" style="min-height: 200vh;">
+    <div class="sticky top-0 w-full h-[100dvh] overflow-hidden flex flex-col items-center justify-start z-10">
+      <!-- Background -->
+      <div id="sem-bg-img" class="absolute inset-0 z-0 h-full w-full pointer-events-none transition-opacity duration-150 ease-out" style="will-change: opacity; transform: translateZ(0);">
+        <img
+          src="assets/about_starry_castle_hq.jpg?v=10"
+          alt=""
+          class="w-full h-full object-cover object-center"
+        />
+        <div class="absolute inset-0 bg-black/25"></div>
+      </div>
+
+      <div class="container mx-auto flex flex-col items-center justify-start relative z-10 w-full h-full">
+        <div class="flex flex-col items-center justify-center w-full h-[100dvh] relative">
+
+          <!-- Expanding Media Card -->
+          <div
+            id="sem-media-container"
+            class="absolute z-0 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 rounded-2xl overflow-hidden shadow-2xl transition-none bg-[#07090E]"
+            style="width: 300px; height: 400px; max-width: 95vw; max-height: 85vh; box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.9); border: 1px solid rgba(255,255,255,0.35); will-change: width, height; backface-visibility: hidden;"
+          >
+            <div class="relative w-full h-full overflow-hidden rounded-xl flex items-center justify-center bg-[#07090E]">
+              <img
+                id="sem-media-img"
+                src="assets/about_floating_light_hq.png?v=14"
+                alt=""
+                class="w-full h-full object-cover rounded-xl transition-none"
+                style="transform: scale(1.02) translateZ(0); transform-origin: center; backface-visibility: hidden;"
+              />
+              <img
+                id="sem-media-blur"
+                src="assets/about_floating_light_hq.png?v=14"
+                alt=""
+                aria-hidden="true"
+                class="absolute inset-0 w-full h-full object-cover rounded-xl transition-none pointer-events-none"
+                style="filter: blur(18px); transform: scale(1.08) translateZ(0); transform-origin: center; opacity: 1; will-change: opacity; backface-visibility: hidden;"
+              />
+              <div id="sem-media-overlay" class="absolute inset-0 bg-gradient-to-b from-black/75 via-transparent to-black/85 rounded-xl transition-opacity duration-150 pointer-events-none"></div>
+
+              <!-- About info: perimeter layout with an open centre -->
+              <div
+                id="sem-media-content"
+                class="absolute inset-0 z-20 flex flex-col justify-between p-5 sm:p-7 md:p-9 pointer-events-none opacity-0 transition-all duration-300 select-none"
+              >
+                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-white/10 pb-3">
+                  <h3 class="text-xs sm:text-sm md:text-base font-extrabold uppercase tracking-tight text-white max-w-xl">
+                    METHODICAL HR PROFESSIONAL BUILDING HIGH-PERFORMING TEAMS
+                  </h3>
+                  <span class="text-[10px] font-mono tracking-wider uppercase text-neutral-400 shrink-0">
+                    JAIPUR, INDIA
+                  </span>
+                </div>
+
+                <div class="flex-1 pointer-events-none min-h-[140px] md:min-h-[200px]"></div>
+
+                <div class="pt-3 border-t border-white/10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                  <div class="max-w-xl space-y-2">
+                    <div class="flex items-center gap-2.5">
+                      <span class="text-[10px] font-bold tracking-widest uppercase text-neutral-300">FOCUS</span>
+                      <div class="h-px bg-white/15 w-6"></div>
+                      <span class="text-[10px] font-mono tracking-widest uppercase text-neutral-400">HR OPERATIONS &bull; RECRUITMENT &bull; PAYROLL &bull; COMPLIANCE</span>
+                    </div>
+                    <p class="text-xs sm:text-[12px] font-medium leading-relaxed tracking-wider uppercase text-neutral-300">
+                      I BRING STRUCTURE TO PEOPLE OPERATIONS: WORKFORCE PLANNING, EMPLOYEE ENGAGEMENT, POLICY AND LABOUR-LAW COMPLIANCE, AND A PROFESSIONAL EXPERIENCE FROM HIRING TO EXIT.
+                    </p>
+                  </div>
+
+                  <div class="flex items-center gap-3 shrink-0 pt-1 md:pt-0">
+                    <a href="javascript:void(0)" onclick="openContactModal()" class="pointer-events-auto px-5 py-2.5 rounded-full bg-white text-black hover:bg-neutral-200 text-xs font-bold tracking-wider uppercase transition-all duration-200 inline-flex items-center gap-2">
+                      <span>GET IN TOUCH</span>
+                      <svg class="w-3.5 h-3.5 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round"></path>
+                      </svg>
+                    </a>
+                    <a href="#experience" class="pointer-events-auto px-5 py-2.5 rounded-full border border-neutral-500 hover:border-white text-white text-xs font-bold tracking-wider uppercase transition-all duration-200">
+                      EXPERIENCE
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col items-center text-center relative z-10 mt-4 pointer-events-none">
+              <p id="sem-date" class="text-xl md:text-2xl text-neutral-300 font-semibold tracking-wider uppercase transition-none drop-shadow">
+                PEOPLE &amp; PROCESS
+              </p>
+              <p id="sem-scroll-prompt" class="text-neutral-400 font-medium text-xs tracking-widest uppercase transition-none mt-1 drop-shadow"></p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center text-center gap-2 sm:gap-4 w-full relative z-10 pointer-events-none flex-col" style="will-change: transform; backface-visibility: hidden;">
+            <h2 id="sem-title-first" class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white uppercase tracking-tight transition-none drop-shadow-2xl" style="will-change: transform, opacity;">
+              ABOUT
+            </h2>
+            <h2 id="sem-title-rest" class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white uppercase tracking-tight transition-none drop-shadow-2xl" style="will-change: transform, opacity;">
+              ME
+            </h2>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- END: About Section -->
+
+  <!-- BEGIN: Experience Section (horizontal career timeline) -->
+  <section
+    class="relative w-full bg-[#070709] text-white overflow-visible"
+    data-purpose="experience-section"
+    id="experience"
+    style="height: 320vh;"
+    string="progress"
+    string-id="experience-journey"
+  >
+    <div
+      id="exp-sticky-viewport"
+      class="sticky top-0 w-full h-[100dvh] overflow-hidden bg-[#070709] flex flex-col justify-between select-none"
+    >
+      <!-- Background grid -->
+      <div class="absolute inset-0 pointer-events-none opacity-20">
+        <div class="absolute inset-0" style="background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px); background-size: 40px 40px;"></div>
+      </div>
+
+      <!-- Ambient tickers -->
+      <div class="absolute inset-0 flex flex-col justify-around pointer-events-none overflow-hidden opacity-[0.035]">
+        <div id="exp-ticker-top" class="whitespace-nowrap font-black uppercase text-[14vw] tracking-tighter will-change-transform leading-none">
+          HR GENERALIST &nbsp;&nbsp; IT HR EXECUTIVE &nbsp;&nbsp; HR GENERALIST &nbsp;&nbsp; IT HR EXECUTIVE &nbsp;&nbsp;
+        </div>
+        <div id="exp-ticker-bottom" class="whitespace-nowrap font-black uppercase text-[14vw] tracking-tighter will-change-transform leading-none">
+          2023 &nbsp;&nbsp; CLASSMONITOR &nbsp;&nbsp; 2024 &nbsp;&nbsp; INFOVICES &nbsp;&nbsp; 2025 &nbsp;&nbsp; DOTSTARK &nbsp;&nbsp;
+        </div>
+      </div>
+
+      <!-- Top HUD -->
+      <header class="relative z-30 w-full px-6 md:px-14 pt-6 pb-4 flex items-center justify-between border-b border-white/[0.08] backdrop-blur-md bg-[#070709]/80">
+        <div class="flex items-center gap-4">
+          <span id="exp-hud-phase" class="text-[11px] font-semibold tracking-widest uppercase text-neutral-400">
+            CLASSMONITOR · 2023
+          </span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="w-24 sm:w-36 h-[2px] bg-white/10 rounded-full overflow-hidden">
+            <div id="exp-hud-progress" class="h-full bg-white transition-all duration-75 w-0"></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Horizontal canvas (scroll-driven) -->
+      <div class="relative z-20 flex-1 w-full overflow-hidden flex items-center">
+        <div
+          id="exp-horizontal-stage"
+          class="flex items-center h-full will-change-transform transition-none"
+          style="width: 400vw;"
+        >
+          <!-- INTRO -->
+          <div class="exp-panel flex-shrink-0 w-[95vw] md:w-[85vw] px-8 md:px-16 lg:px-24 flex flex-col justify-center">
+            <div class="max-w-3xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/15 bg-white/[0.04] text-[10px] font-semibold tracking-widest uppercase text-neutral-300 mb-6">
+                <span>EXPERIENCE</span>
+              </div>
+              <h2 class="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black uppercase tracking-tight text-white leading-[0.88] mb-8">
+                WHERE<br>I'VE WORKED
+              </h2>
+              <p class="text-base sm:text-lg md:text-xl text-neutral-300 leading-relaxed max-w-xl font-normal">
+                Three HR roles across technology and general business, from hiring and onboarding to performance and compliance.
+              </p>
+            </div>
+          </div>
+
+          <!-- ROLE 1: CLASSMONITOR -->
+          <div class="exp-panel relative flex-shrink-0 w-[105vw] md:w-[100vw] px-8 md:px-16 lg:px-24 flex flex-col justify-center">
+            <div class="exp-date-bg absolute -top-8 right-12 md:right-28 text-[12vw] md:text-[14vw] font-black uppercase text-white/[0.04] tracking-tighter select-none pointer-events-none will-change-transform" data-parallax-factor="0.15">
+              2023
+            </div>
+
+            <div class="relative z-10 max-w-4xl">
+              <div class="flex items-center gap-4 mb-4">
+                <span class="text-xs font-semibold tracking-widest uppercase text-neutral-400">DEC 2023 — MAY 2024</span>
+                <span class="h-[1px] w-12 bg-white/20"></span>
+                <span class="text-xs font-bold tracking-widest uppercase text-white">CLASSMONITOR</span>
+              </div>
+
+              <h3 class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tight text-white leading-[0.92] mb-6">
+                HR<br>GENERALIST
+              </h3>
+
+              <p class="text-sm sm:text-base md:text-lg text-neutral-300 leading-relaxed max-w-2xl mb-8">
+                Led transformative HR initiatives that resulted in an 80% increase in employee satisfaction, while optimising recruitment and team productivity.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-white/10 max-w-3xl mb-8">
+                <div>
+                  <div class="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-1.5">WORKFORCE</div>
+                  <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">Workforce planning, succession planning and talent alignment</div>
+                </div>
+                <div>
+                  <div class="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-1.5">ENGAGEMENT</div>
+                  <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">Employee relations, conflict resolution and engagement programmes</div>
+                </div>
+                <div>
+                  <div class="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-1.5">ANALYTICS</div>
+                  <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">HR metrics and reports for senior leadership</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ROLE 2: INFOVICES -->
+          <div class="exp-panel relative flex-shrink-0 w-[105vw] md:w-[100vw] px-8 md:px-16 lg:px-24 flex flex-col justify-center">
+            <div class="exp-date-bg absolute -top-8 right-12 md:right-28 text-[12vw] md:text-[14vw] font-black uppercase text-white/[0.04] tracking-tighter select-none pointer-events-none will-change-transform" data-parallax-factor="0.15">
+              2024
+            </div>
+
+            <div class="relative z-10 max-w-4xl">
+              <div class="flex items-center gap-4 mb-4">
+                <span class="text-xs font-semibold tracking-widest uppercase text-neutral-400">JUL 2024 — AUG 2025</span>
+                <span class="h-[1px] w-12 bg-white/20"></span>
+                <span class="text-xs font-bold tracking-widest uppercase text-white">INFOVICES TECHNOLOGY</span>
+              </div>
+
+              <h3 class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tight text-white leading-[0.92] mb-6">
+                IT HR<br>EXECUTIVE
+              </h3>
+
+              <p class="text-sm sm:text-base md:text-lg text-neutral-300 leading-relaxed max-w-2xl mb-8">
+                Delivered an 85% improvement in employee retention by managing HR for the IT team: talent acquisition, engagement programmes and performance reviews.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-white/10 max-w-3xl mb-8">
+                <div>
+                  <div class="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-1.5">TALENT</div>
+                  <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">Talent acquisition strategies and succession planning</div>
+                </div>
+                <div>
+                  <div class="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-1.5">COMPLIANCE</div>
+                  <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">Labour-law, policy and workplace-safety compliance</div>
+                </div>
+                <div>
+                  <div class="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-1.5">PERFORMANCE</div>
+                  <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">Performance management systems and training-needs analysis</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ROLE 3: DOTSTARK (current) -->
+          <div class="exp-panel relative flex-shrink-0 w-[105vw] md:w-[100vw] px-8 md:px-16 lg:px-24 flex flex-col justify-center">
+            <div class="exp-date-bg absolute -top-8 right-12 md:right-28 text-[12vw] md:text-[14vw] font-black uppercase text-white/[0.04] tracking-tighter select-none pointer-events-none will-change-transform" data-parallax-factor="0.15">
+              2025
+            </div>
+
+            <div class="relative z-10 max-w-4xl">
+              <div class="flex items-center gap-4 mb-4">
+                <span class="text-xs font-semibold tracking-widest uppercase text-neutral-400">NOV 2025 — PRESENT</span>
+                <span class="h-[1px] w-12 bg-white/20"></span>
+                <span class="text-xs font-bold tracking-widest uppercase text-white">DOTSTARK TECHNOLOGY</span>
+                <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full border border-white/20 text-[10px] font-semibold uppercase text-neutral-300">
+                  CURRENT
+                </span>
+              </div>
+
+              <h3 class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tight text-white leading-[0.92] mb-6">
+                HR<br>GENERALIST
+              </h3>
+
+              <p class="text-sm sm:text-base md:text-lg text-neutral-300 leading-relaxed max-w-2xl mb-8">
+                Running end-to-end HR operations, delivering an 85% improvement in employee retention through engagement, streamlined processes and strategic talent initiatives.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-white/10 max-w-3xl mb-8">
+                <div>
+                  <div class="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-1.5">RECRUITMENT</div>
+                  <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">Hiring strategy, screening and pipelines for technical and non-technical roles</div>
+                </div>
+                <div>
+                  <div class="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-1.5">ONBOARDING</div>
+                  <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">Onboarding, induction, documentation, BGV and offboarding</div>
+                </div>
+                <div>
+                  <div class="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-1.5">COMPLIANCE</div>
+                  <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">Labour laws, HR policies and data-privacy standards</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Bottom navigation -->
+      <footer class="relative z-30 w-full px-6 md:px-14 py-4 flex items-center justify-between border-t border-white/[0.08] backdrop-blur-md bg-[#070709]/80">
+        <div class="flex items-center gap-2 sm:gap-4">
+          <button type="button" class="exp-jump-btn text-[11px] font-bold tracking-widest uppercase px-3 py-1 rounded-md border border-white/20 text-white bg-white/10 transition-all hover:bg-white/20" data-target-progress="0.36">
+            2023
+          </button>
+          <button type="button" class="exp-jump-btn text-[11px] font-bold tracking-widest uppercase px-3 py-1 rounded-md border border-white/5 text-neutral-500 hover:text-white transition-all hover:border-white/20" data-target-progress="0.61">
+            2024
+          </button>
+          <button type="button" class="exp-jump-btn text-[11px] font-bold tracking-widest uppercase px-3 py-1 rounded-md border border-white/5 text-neutral-500 hover:text-white transition-all hover:border-white/20" data-target-progress="0.87">
+            2025
+          </button>
+        </div>
+      </footer>
+    </div>
+  </section>
+  <!-- END: Experience Section -->
+  <!-- BEGIN: HR lifecycle section -->
+  <section class="max-w-[1400px] mx-auto px-6 md:px-14 py-20 md:py-28" data-purpose="hr-lifecycle" id="approach">
+    <div class="max-w-3xl mb-12 reveal">
+      <span class="section-kicker">MY APPROACH</span>
+      <h2 class="mt-4 text-3xl md:text-6xl font-black uppercase tracking-tight text-neutral-100 leading-[0.95]">HIRE TO EXIT,<br>HANDLED WELL</h2>
+      <p class="mt-5 text-xs md:text-sm uppercase font-medium tracking-wider text-neutral-400 leading-relaxed">THE SEVEN STAGES OF THE EMPLOYEE LIFECYCLE AND WHAT I OWN AT EACH ONE.</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="life-step reveal" style="--rd: 0ms">
+        <div class="life-no">01</div>
+        <h3 class="mt-4 text-sm font-black tracking-[0.2em] uppercase text-white">ATTRACT</h3>
+        <p class="mt-2 text-xs text-neutral-400 leading-relaxed">Hiring strategy and high-quality candidate pipelines for technical and non-technical roles.</p>
+      </div>
+      <div class="life-step reveal" style="--rd: 70ms">
+        <div class="life-no">02</div>
+        <h3 class="mt-4 text-sm font-black tracking-[0.2em] uppercase text-white">HIRE</h3>
+        <p class="mt-2 text-xs text-neutral-400 leading-relaxed">Screening, interviews and hiring strategy designed to match people to roles and to business goals.</p>
+      </div>
+      <div class="life-step reveal" style="--rd: 140ms">
+        <div class="life-no">03</div>
+        <h3 class="mt-4 text-sm font-black tracking-[0.2em] uppercase text-white">ONBOARD</h3>
+        <p class="mt-2 text-xs text-neutral-400 leading-relaxed">Smooth onboarding and induction, with documentation and background verification handled end to end.</p>
+      </div>
+      <div class="life-step reveal" style="--rd: 210ms">
+        <div class="life-no">04</div>
+        <h3 class="mt-4 text-sm font-black tracking-[0.2em] uppercase text-white">ENGAGE</h3>
+        <p class="mt-2 text-xs text-neutral-400 leading-relaxed">Employee relations, conflict resolution and engagement programmes that lift morale and retention.</p>
+      </div>
+      <div class="life-step reveal" style="--rd: 280ms">
+        <div class="life-no">05</div>
+        <h3 class="mt-4 text-sm font-black tracking-[0.2em] uppercase text-white">DEVELOP</h3>
+        <p class="mt-2 text-xs text-neutral-400 leading-relaxed">Performance management systems, training-needs analysis and succession planning.</p>
+      </div>
+      <div class="life-step reveal" style="--rd: 350ms">
+        <div class="life-no">06</div>
+        <h3 class="mt-4 text-sm font-black tracking-[0.2em] uppercase text-white">COMPLY</h3>
+        <p class="mt-2 text-xs text-neutral-400 leading-relaxed">Labour laws, HR policies, workplace safety and data-privacy standards kept up to date.</p>
+      </div>
+      <div class="life-step reveal" style="--rd: 420ms">
+        <div class="life-no">07</div>
+        <h3 class="mt-4 text-sm font-black tracking-[0.2em] uppercase text-white">OFFBOARD</h3>
+        <p class="mt-2 text-xs text-neutral-400 leading-relaxed">Professional exits with proper documentation, closing the employee lifecycle cleanly.</p>
+      </div>
+      <div class="life-step reveal flex flex-col justify-between" style="--rd: 490ms; background: linear-gradient(160deg, rgba(255,255,255,0.12), rgba(255,255,255,0.03));">
+        <div>
+          <div class="life-no">&rarr;</div>
+          <h3 class="mt-4 text-sm font-black tracking-[0.2em] uppercase text-white">LET'S WORK TOGETHER</h3>
+          <p class="mt-2 text-xs text-neutral-300 leading-relaxed">Looking for an HR professional who brings structure and care to people operations?</p>
+        </div>
+        <button onclick="openContactModal()" class="mt-5 self-start px-5 py-2.5 rounded-full bg-white text-black hover:bg-neutral-200 text-xs font-bold tracking-wider uppercase transition">GET IN TOUCH</button>
+      </div>
+    </div>
+  </section>
+  <!-- END: HR lifecycle section -->
+
+
+  <!-- BEGIN: Highlights Section -->
+  <section class="max-w-[1400px] mx-auto px-6 md:px-14 py-16" data-purpose="highlights" id="projects">
+    <div class="mb-10">
+      <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tight text-neutral-100">
+        HR HIGHLIGHTS
+      </h2>
+      <p class="mt-4 text-xs uppercase font-medium tracking-wider text-neutral-400 max-w-2xl">
+        CORE AREAS OF WORK ACROSS MY HR ROLES. SELECT A CARD FOR DETAILS.
+      </p>
+    </div>
+
+    <div id="highlights-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </section>
+  <!-- END: Highlights Section -->
+
+  <!-- BEGIN: Skills Section -->
+  <section class="max-w-[1400px] mx-auto px-6 md:px-14 py-20" data-purpose="skills-section" id="services">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tight text-neutral-100 mb-4">
+        SKILLS &amp; EXPERTISE
+      </h2>
+      <p class="text-xs md:text-xs uppercase font-medium leading-relaxed tracking-wider text-neutral-400">
+        WHAT I BRING TO AN HR TEAM, FROM DAY-TO-DAY OPERATIONS TO LONG-TERM PEOPLE STRATEGY.
+      </p>
+    </div>
+
+    <div class="max-w-4xl mx-auto flex flex-col space-y-3.5">
+
+      <!-- Item 1 -->
+      <div id="service-0" onclick="toggleService(0)" class="accordion-item w-full flex flex-col px-6 py-4 rounded-3xl border border-white/15 bg-[#161616] hover:border-white/60 transition-all cursor-pointer">
+        <div class="flex items-center justify-between">
+          <span class="item-badge w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-xs font-medium text-neutral-300">1</span>
+          <span class="item-title text-xs md:text-sm font-bold tracking-widest uppercase text-neutral-200">HR OPERATIONS &amp; PAYROLL</span>
+          <div class="item-icon w-8 h-8 rounded-full border border-white/15 flex items-center justify-center transition-transform">
+            <svg class="w-3.5 h-3.5 text-neutral-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </div>
+        </div>
+        <div class="accordion-content">
+          <p class="text-xs text-neutral-400 leading-relaxed max-w-2xl mb-4">
+            End-to-end HR administration: scheduling, paperwork, onboarding and offboarding documentation, background verification and payroll coordination.
+          </p>
+          <div class="flex items-center justify-between border-t border-white/10 pt-3">
+            <span class="text-[11px] font-mono text-neutral-400">HR OPERATIONS · PAYROLL · BGV · DOCUMENTATION</span>
+            <button onclick="event.stopPropagation(); bookSpecificService('HR Operations');" class="text-xs font-bold underline hover:text-neutral-300">ENQUIRE ↗</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 2 -->
+      <div id="service-1" onclick="toggleService(1)" class="accordion-item w-full flex flex-col px-6 py-4 rounded-3xl border border-white/15 bg-[#161616] hover:border-white/60 transition-all cursor-pointer">
+        <div class="flex items-center justify-between">
+          <span class="item-badge w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-xs font-medium text-neutral-300">2</span>
+          <span class="item-title text-xs md:text-sm font-bold tracking-widest uppercase text-neutral-200">RECRUITMENT &amp; TALENT</span>
+          <div class="item-icon w-8 h-8 rounded-full border border-white/15 flex items-center justify-center transition-transform">
+            <svg class="w-3.5 h-3.5 text-neutral-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </div>
+        </div>
+        <div class="accordion-content">
+          <p class="text-xs text-neutral-400 leading-relaxed max-w-2xl mb-4">
+            Hiring strategy, candidate screening, interviews and pipeline building for technical and non-technical roles, plus talent forecasting and succession planning.
+          </p>
+          <div class="flex items-center justify-between border-t border-white/10 pt-3">
+            <span class="text-[11px] font-mono text-neutral-400">RECRUITMENT · TALENT ACQUISITION · SUCCESSION PLANNING</span>
+            <button onclick="event.stopPropagation(); bookSpecificService('Recruitment');" class="text-xs font-bold underline hover:text-neutral-300">ENQUIRE ↗</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 3 (active by default) -->
+      <div id="service-2" onclick="toggleService(2)" class="accordion-item active w-full flex flex-col px-6 py-4 rounded-3xl bg-[#262626] text-white shadow-xl cursor-pointer transition-all transform scale-[1.01]">
+        <div class="flex items-center justify-between">
+          <span class="item-badge w-8 h-8 rounded-full border border-neutral-700 flex items-center justify-center text-xs font-medium text-neutral-300">3</span>
+          <span class="item-title text-xs md:text-sm font-bold tracking-widest uppercase text-white">STRATEGY, ENGAGEMENT &amp; COMPLIANCE</span>
+          <div class="item-icon w-8 h-8 rounded-full border border-neutral-700 flex items-center justify-center transition-transform rotate-90">
+            <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </div>
+        </div>
+        <div class="accordion-content">
+          <p class="text-xs text-neutral-300 leading-relaxed max-w-2xl mb-4">
+            Workforce planning aligned to business goals, employee relations and engagement, performance management, and policy work that keeps the organisation compliant.
+          </p>
+          <div class="flex items-center justify-between border-t border-neutral-800 pt-3">
+            <span class="text-[11px] font-mono text-neutral-400">WORKFORCE PLANNING · ENGAGEMENT · PERFORMANCE · COMPLIANCE</span>
+            <button onclick="event.stopPropagation(); bookSpecificService('Strategy');" class="text-xs font-bold underline text-white hover:text-neutral-300">ENQUIRE ↗</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Strengths -->
+    <div class="max-w-4xl mx-auto mt-16">
+      <p class="text-[10px] font-bold tracking-widest uppercase text-neutral-400 mb-4">STRENGTHS</p>
+      <div class="flex flex-wrap gap-2.5">
+        <span class="px-4 py-2 rounded-full border border-white/15 bg-[#161616] text-xs font-semibold uppercase tracking-wider text-neutral-200">Communication</span>
+        <span class="px-4 py-2 rounded-full border border-white/15 bg-[#161616] text-xs font-semibold uppercase tracking-wider text-neutral-200">Strategic Planning</span>
+        <span class="px-4 py-2 rounded-full border border-white/15 bg-[#161616] text-xs font-semibold uppercase tracking-wider text-neutral-200">Negotiation</span>
+        <span class="px-4 py-2 rounded-full border border-white/15 bg-[#161616] text-xs font-semibold uppercase tracking-wider text-neutral-200">Multitasking</span>
+        <span class="px-4 py-2 rounded-full border border-white/15 bg-[#161616] text-xs font-semibold uppercase tracking-wider text-neutral-200">Quick Learner</span>
+        <span class="px-4 py-2 rounded-full border border-white/15 bg-[#161616] text-xs font-semibold uppercase tracking-wider text-neutral-200">Training Process</span>
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div class="max-w-4xl mx-auto mt-16 pt-10 border-t border-white/10">
+      <p class="text-[10px] font-bold tracking-widest uppercase text-neutral-400 mb-6">EDUCATION</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div>
+          <p class="text-sm font-bold text-neutral-100 uppercase tracking-wide">Bachelor of Computer Applications</p>
+          <p class="text-xs text-neutral-400 mt-1">Maharshi Arvind Institute of Science and Management</p>
+        </div>
+        <div>
+          <p class="text-sm font-bold text-neutral-100 uppercase tracking-wide">Commerce</p>
+          <p class="text-xs text-neutral-400 mt-1">Maa Vidya Niketan Sr. Sec. School</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- END: Skills Section -->
+
+  <!-- BEGIN: Contact Footer -->
+  <footer class="w-full bg-[#0D0D0D] text-white pt-20 pb-12 mt-12" data-purpose="footer-section" id="contact">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-14 flex flex-col items-center">
+
+      <div class="w-full text-center py-6 md:py-10">
+        <h2 class="text-[12vw] md:text-[8rem] lg:text-[10rem] font-black uppercase leading-none tracking-tight footer-metallic-title select-none cursor-pointer" onclick="openContactModal()">
+          LET'S TALK
+        </h2>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3.5 mt-8 mb-20">
+        <a class="px-6 py-2.5 rounded-full border border-neutral-700 hover:border-neutral-400 text-xs font-medium tracking-wider uppercase transition text-neutral-300 hover:text-white" href="https://www.linkedin.com/in/yash-mathur-8aa744281" target="_blank" rel="noopener">
+          LINKEDIN
+        </a>
+        <a class="px-6 py-2.5 rounded-full border border-neutral-700 hover:border-neutral-400 text-xs font-medium tracking-wider uppercase transition text-neutral-300 hover:text-white" href="https://www.instagram.com/yashx0x0_" target="_blank" rel="noopener">
+          INSTAGRAM
+        </a>
+        <a class="px-6 py-2.5 rounded-full border border-neutral-700 hover:border-neutral-400 text-xs font-medium tracking-wider uppercase transition text-neutral-300 hover:text-white" href="mailto:yashmathurhr@gmail.com">
+          EMAIL
+        </a>
+        <a class="px-6 py-2.5 rounded-full border border-neutral-700 hover:border-neutral-400 text-xs font-medium tracking-wider uppercase transition text-neutral-300 hover:text-white" href="tel:+918079077805">
+          +91 80790 77805
+        </a>
+        <button onclick="openContactModal()" class="px-7 py-2.5 rounded-full bg-white text-black hover:bg-neutral-200 text-xs font-bold tracking-wider uppercase transition transform hover:scale-105">
+          CONTACT ME
+        </button>
+      </div>
+
+      <div class="w-full pt-8 border-t border-neutral-900 flex flex-col md:flex-row items-center justify-between text-[10px] tracking-widest uppercase text-neutral-600 font-semibold gap-4">
+        <div>YASH LIFE &middot; YASH MATHUR. ALL RIGHTS RESERVED</div>
+        <div>JAIPUR, INDIA</div>
+      </div>
+
+    </div>
+  </footer>
+  <!-- END: Contact Footer -->
+
+  <!-- MODAL: Highlight Detail Modal -->
+  <div id="project-modal" onclick="if(event.target === this) closeProjectModal()" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md opacity-0 pointer-events-none flex items-center justify-center p-4">
+    <div id="project-modal-card" class="bg-[#161616] rounded-[32px] max-w-2xl w-full max-h-[90vh] overflow-y-auto no-scrollbar p-6 sm:p-8 md:p-9 shadow-2xl border border-white/10 opacity-0 scale-[0.94] translate-y-4 relative">
+      <div class="relative text-center pb-4 mb-5 border-b border-white/10">
+        <span id="modal-project-category" class="block text-[11px] font-bold tracking-widest uppercase text-neutral-400 mb-1">CATEGORY</span>
+        <h3 id="modal-project-title" class="text-2xl sm:text-3xl font-black uppercase text-neutral-100 tracking-tight">TITLE</h3>
+        <button onclick="closeProjectModal()" class="absolute right-0 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full border border-white/10 flex items-center justify-center text-neutral-400 hover:border-white/60 hover:text-white hover:bg-white/10 transition-colors" aria-label="Close modal">✕</button>
+      </div>
+      <div id="modal-project-body" class="space-y-5 text-sm text-neutral-300">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Contact Form Modal -->
+  <div id="contact-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4">
+    <div id="contact-modal-card" class="bg-[#161616] rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl transform scale-95 transition-transform duration-300">
+      <div class="flex justify-between items-center border-b border-white/10 pb-4 mb-6">
+        <div>
+          <span class="text-[10px] font-bold tracking-widest uppercase text-neutral-400">GET IN TOUCH</span>
+          <h3 class="text-xl font-black uppercase text-neutral-100">LET'S CONNECT</h3>
+        </div>
+        <button onclick="closeContactModal()" class="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-neutral-400 hover:border-white/60 hover:text-white">✕</button>
+      </div>
+
+      <form id="contact-form" onsubmit="submitContactForm(event)" class="space-y-4">
+        <!-- FormSubmit settings: emails each submission to the address in submitContactForm -->
+        <input type="hidden" name="_subject" value="New enquiry from yashmathur portfolio">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-neutral-300 mb-1">Your Name</label>
+          <input type="text" id="contact-name" name="name" required placeholder="Full name" class="w-full px-4 py-2.5 rounded-xl border border-white/15 focus:outline-none focus:border-white/60 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-neutral-300 mb-1">Email Address</label>
+          <input type="email" id="contact-email" name="email" required placeholder="name@company.com" class="w-full px-4 py-2.5 rounded-xl border border-white/15 focus:outline-none focus:border-white/60 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-neutral-300 mb-1">Reason</label>
+          <select id="contact-service" name="reason" class="w-full px-4 py-2.5 rounded-xl border border-white/15 focus:outline-none focus:border-white/60 text-sm bg-[#161616]">
+            <option value="Opportunity">Job opportunity</option>
+            <option value="HR Operations">HR Operations</option>
+            <option value="Recruitment">Recruitment</option>
+            <option value="Strategy">Strategy &amp; Compliance</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-neutral-300 mb-1">Message</label>
+          <textarea id="contact-message" name="message" rows="3" required placeholder="Briefly describe the role or the topic..." class="w-full px-4 py-2 rounded-xl border border-white/15 focus:outline-none focus:border-white/60 text-sm"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 bg-[#161616] text-white rounded-xl text-xs font-bold tracking-widest uppercase hover:bg-neutral-200 transition">
+          SEND MESSAGE
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // Highlights shown as cards and in the detail modal (drawn from the CV)
+    const highlights = [
+      {
+        category: 'WORKFORCE',
+        title: 'Strategic Workforce Planning',
+        description: 'Developed and executed workforce plans aligned with business goals, covering talent forecasting, succession planning and resource allocation.',
+        deliverables: ['Talent forecasting', 'Succession planning', 'Resource allocation aligned to business goals'],
+        tools: ['DotStark Technology', 'Infovices Technology', 'ClassMonitor']
+      },
+      {
+        category: 'RECRUITMENT',
+        title: 'Recruitment & Talent Acquisition',
+        description: 'Designed and optimised hiring strategies and built high-quality candidate pipelines for technical and non-technical roles.',
+        deliverables: ['Hiring strategy design', 'Candidate screening and interviews', 'Pipeline building for technical and non-technical roles'],
+        tools: ['DotStark Technology', 'Infovices Technology', 'ClassMonitor']
+      },
+      {
+        category: 'ONBOARDING',
+        title: 'Onboarding & Offboarding',
+        description: 'Led smooth onboarding workflows and induction, and managed documentation, background verification and exit processes.',
+        deliverables: ['Onboarding workflows and induction sessions', 'Documentation and BGV processes', 'Professional offboarding'],
+        tools: ['DotStark Technology']
+      },
+      {
+        category: 'ENGAGEMENT',
+        title: 'Employee Relations & Engagement',
+        description: 'Resolved workplace concerns, improved communication channels and led engagement initiatives that boosted morale and productivity.',
+        deliverables: ['Conflict resolution', 'Communication channel improvements', 'Engagement programmes'],
+        tools: ['DotStark Technology', 'Infovices Technology', 'ClassMonitor']
+      },
+      {
+        category: 'COMPLIANCE',
+        title: 'Compliance & Risk Management',
+        description: 'Ensured compliance with labour laws, HR policies and data-privacy standards, and proactively managed HR-related risks.',
+        deliverables: ['Labour-law compliance', 'HR policy development', 'Data-privacy standards', 'Workplace-safety risk management'],
+        tools: ['DotStark Technology', 'Infovices Technology', 'ClassMonitor']
+      },
+      {
+        category: 'PERFORMANCE',
+        title: 'Performance Management & Development',
+        description: 'Implemented structured appraisal cycles, facilitated feedback discussions and identified training needs to support continuous growth.',
+        deliverables: ['Appraisal cycles', 'Feedback facilitation', 'Training-needs analysis'],
+        tools: ['DotStark Technology', 'Infovices Technology', 'ClassMonitor']
+      },
+      {
+        category: 'ANALYTICS',
+        title: 'HR Analytics & Reporting',
+        description: 'Tracked key HR indicators, analysed workforce trends and delivered actionable reports to senior leadership.',
+        deliverables: ['Tracking key HR indicators', 'Workforce trend analysis', 'Reporting to senior leadership'],
+        tools: ['ClassMonitor']
+      }
+    ];
+
+    // Render highlight cards
+    function renderHighlights() {
+      const grid = document.getElementById('highlights-grid');
+      if (!grid) return;
+      grid.innerHTML = highlights.map((h, i) => `
+        <button type="button" onclick="openProjectModal(highlights[${i}])"
+          class="text-left p-7 rounded-3xl border border-white/15 bg-[#161616] hover:border-white/60 hover:shadow-xl transition-all flex flex-col gap-4 min-h-[220px]">
+          <span class="text-[10px] font-bold tracking-widest uppercase text-neutral-400">${h.category}</span>
+          <span class="text-lg font-black uppercase tracking-tight text-neutral-100 leading-tight">${h.title}</span>
+          <span class="text-xs text-neutral-400 leading-relaxed mt-auto">${h.description}</span>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-white">View details ↗</span>
+        </button>
+      `).join('');
+    }
+
+    // Services Accordion Logic
+    function toggleService(index) {
+      const items = document.querySelectorAll('.accordion-item');
+      items.forEach((item, i) => {
+        const badge = item.querySelector('.item-badge');
+        const title = item.querySelector('.item-title');
+        const icon = item.querySelector('.item-icon');
+        const iconSvg = icon.querySelector('svg');
+
+        if (i === index) {
+          item.classList.add('active', 'bg-[#262626]', 'text-white', 'shadow-xl', 'scale-[1.01]');
+          item.classList.remove('bg-[#161616]', 'text-neutral-200', 'border-white/15');
+          badge.className = 'item-badge w-8 h-8 rounded-full border border-neutral-700 flex items-center justify-center text-xs font-medium text-neutral-300';
+          title.className = 'item-title text-xs md:text-sm font-bold tracking-widest uppercase text-white';
+          icon.className = 'item-icon w-8 h-8 rounded-full border border-neutral-700 flex items-center justify-center transition-transform rotate-90';
+          iconSvg.className = 'w-3.5 h-3.5 text-white';
+        } else {
+          item.classList.remove('active', 'bg-[#262626]', 'text-white', 'shadow-xl', 'scale-[1.01]');
+          item.classList.add('bg-[#161616]', 'text-neutral-200', 'border-white/15');
+          badge.className = 'item-badge w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-xs font-medium text-neutral-300';
+          title.className = 'item-title text-xs md:text-sm font-bold tracking-widest uppercase text-neutral-200';
+          icon.className = 'item-icon w-8 h-8 rounded-full border border-white/15 flex items-center justify-center transition-transform rotate-0';
+          iconSvg.className = 'w-3.5 h-3.5 text-neutral-300';
+        }
+      });
+    }
+
+    function selectService(index) {
+      toggleService(index);
+    }
+
+    function bookSpecificService(serviceName) {
+      openContactModal();
+      const select = document.getElementById('contact-service');
+      if (select) {
+        for (let i = 0; i < select.options.length; i++) {
+          if (select.options[i].value === serviceName) {
+            select.selectedIndex = i;
+            break;
+          }
+        }
+      }
+    }
+
+    // Modal Handlers
+    function openProjectModal(data) {
+      if (!data) return;
+
+      document.getElementById('modal-project-category').innerText = data.category || '';
+      document.getElementById('modal-project-title').innerText = data.title || '';
+
+      let html = '';
+      if (data.description) {
+        html += `<p class="text-neutral-400 leading-relaxed font-normal text-sm sm:text-base text-center max-w-xl mx-auto">${data.description}</p>`;
+      }
+      if (data.deliverables && data.deliverables.length) {
+        html += `
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-2 text-center">Responsibilities</h4>
+            <ul class="list-disc pl-5 space-y-1 text-xs text-neutral-400 max-w-md mx-auto">
+              ${data.deliverables.map(d => `<li>${d}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+      }
+      if (data.tools && data.tools.length) {
+        html += `
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-2 text-center">Where I applied it</h4>
+            <div class="flex flex-wrap justify-center gap-2">
+              ${data.tools.map(t => `<span class="px-3 py-1 bg-white/10 border border-white/10 text-neutral-200 text-[10px] font-semibold rounded-full uppercase">${t}</span>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+      if (data.link) {
+        html += `
+          <div class="pt-2 flex justify-center items-center">
+            <a href="${data.link}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#161616] text-white text-xs font-bold uppercase tracking-wider hover:bg-neutral-200 transition-all shadow-md hover:shadow-xl hover:scale-105 active:scale-95">
+              Visit ↗
+            </a>
+          </div>
+        `;
+      }
+
+      document.getElementById('modal-project-body').innerHTML = html;
+
+      const modal = document.getElementById('project-modal');
+      const card = document.getElementById('project-modal-card');
+      if (!modal || !card) return;
+
+      modal.classList.remove('pointer-events-none');
+      void modal.offsetWidth;
+      requestAnimationFrame(() => {
+        modal.classList.remove('opacity-0');
+        card.classList.remove('opacity-0', 'scale-[0.94]', 'translate-y-4');
+        card.classList.add('opacity-100', 'scale-100', 'translate-y-0');
+      });
+    }
+    window.openProjectModal = openProjectModal;
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      const card = document.getElementById('project-modal-card');
+      if (!modal || !card) return;
+
+      modal.classList.add('opacity-0');
+      card.classList.remove('opacity-100', 'scale-100', 'translate-y-0');
+      card.classList.add('opacity-0', 'scale-[0.94]', 'translate-y-4');
+      setTimeout(() => {
+        if (modal.classList.contains('opacity-0')) {
+          modal.classList.add('pointer-events-none');
+        }
+      }, 400);
+    }
+
+    function openContactModal() {
+      const modal = document.getElementById('contact-modal');
+      const card = document.getElementById('contact-modal-card');
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      card.classList.remove('scale-95');
+      card.classList.add('scale-100');
+    }
+
+    function closeContactModal() {
+      const modal = document.getElementById('contact-modal');
+      const card = document.getElementById('contact-modal-card');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      card.classList.remove('scale-100');
+      card.classList.add('scale-95');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('project-modal');
+        if (modal && !modal.classList.contains('pointer-events-none')) {
+          closeProjectModal();
+        }
+      }
+    });
+
+    // Sends the enquiry by email via FormSubmit (no account needed).
+    // The first submission triggers a one-time activation email to the address below.
+    const CONTACT_EMAIL = 'yashmathurhr@gmail.com';
+
+    async function submitContactForm(e) {
+      e.preventDefault();
+      const form = e.target;
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = 'SENDING...';
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(form)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === false || data.success === 'false') {
+          throw new Error(data.message || 'Request failed');
+        }
+        closeContactModal();
+        showToast('Thank you! Your message has been sent.');
+        form.reset();
+      } catch (err) {
+        showToast(`Sorry, the message could not be sent. Please email ${CONTACT_EMAIL}.`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'SEND MESSAGE';
+      }
+    }
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-drawer');
+      const content = document.getElementById('mobile-drawer-content');
+      const isOpen = !drawer.classList.contains('pointer-events-none');
+
+      if (isOpen) {
+        drawer.classList.add('opacity-0', 'pointer-events-none');
+        content.classList.add('translate-x-full');
+      } else {
+        drawer.classList.remove('opacity-0', 'pointer-events-none');
+        content.classList.remove('translate-x-full');
+      }
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'bg-[#1c1c1c] text-white px-5 py-3 rounded-full text-xs font-semibold shadow-2xl flex items-center gap-2 transform translate-y-4 opacity-0 transition-all duration-300 pointer-events-auto border border-neutral-700';
+      toast.innerHTML = `<span>●</span><span></span>`;
+      toast.querySelector('span:last-child').textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      }, 10);
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    // Initialise: highlight cards and nav state
+    function initApp() {
+      renderHighlights();
+
+      const sections = document.querySelectorAll('section[id], main[id]');
+      const navLinks = {
+        'home': document.getElementById('nav-home'),
+        'about': document.getElementById('nav-about'),
+        'experience': document.getElementById('nav-experience'),
+        'projects': document.getElementById('nav-projects'),
+        'services': document.getElementById('nav-services')
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            Object.keys(navLinks).forEach(k => {
+              if (navLinks[k]) {
+                if (k === id) {
+                  navLinks[k].classList.add('border-white/15', 'text-white');
+                  navLinks[k].classList.remove('border-transparent', 'text-neutral-400');
+                } else {
+                  navLinks[k].classList.remove('border-white/15', 'text-white');
+                  navLinks[k].classList.add('border-transparent', 'text-neutral-400');
+                }
+              }
+            });
+          }
+        });
+      }, { rootMargin: '-20% 0px -60% 0px' });
+
+      sections.forEach(s => observer.observe(s));
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+
+
+  <!-- SCROLL SHADOW ANIMATION (remove this whole <script> block to switch it off) -->
+  <script>
+    (function () {
+      var img = document.querySelector('.hero-portrait-img');
+      var glow = document.querySelector('.hero-backlight');
+      if (!img || !glow || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var cur = 0, target = 0, ticking = false;
+      function clamp(v) { return Math.max(0, Math.min(1, v)); }
+      function apply() {
+        // the light "swings" from the right to the left as the page scrolls, shadow grows and glow breathes
+        var p = cur;
+        var sx = 34 - 78 * p;          // px: shadow offset moves right -> left
+        var sy = 38 - 16 * p;          // px
+        img.style.setProperty('--sx', sx.toFixed(1) + 'px');
+        img.style.setProperty('--sy', sy.toFixed(1) + 'px');
+        img.style.setProperty('--sb', (p).toFixed(3));
+        glow.style.setProperty('--gs', (1 + 0.28 * p).toFixed(3));
+        glow.style.setProperty('--go', (1 - 0.35 * p).toFixed(3));
+      }
+      function frame() {
+        cur += (target - cur) * 0.12;
+        apply();
+        if (Math.abs(target - cur) > 0.001) requestAnimationFrame(frame); else { cur = target; apply(); ticking = false; }
+      }
+      function onScroll() {
+        target = clamp(window.scrollY / 650);
+        if (!ticking) { ticking = true; requestAnimationFrame(frame); }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+
+  <!-- Scroll reveal + count-up (safe to remove) -->
+  <script>
+    (function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function countUp(el) {
+        var end = parseFloat(el.getAttribute('data-count')); if (reduce) { el.textContent = end; return; }
+        var t0 = null, dur = 1500;
+        function step(ts) { if (!t0) t0 = ts; var p = Math.min((ts - t0) / dur, 1); var e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(end * e); if (p < 1) requestAnimationFrame(step); }
+        el.textContent = 0; requestAnimationFrame(step);
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          var el = en.target; el.classList.add('in'); io.unobserve(el);
+          el.querySelectorAll('[data-count]').forEach(countUp);
+          el.querySelectorAll('.stat-bar').forEach(function (b) { b.style.width = b.getAttribute('data-w') + '%'; });
+        });
+      }, { threshold: 0.18 });
+      function watch() { document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); }); }
+      watch();
+      // highlight cards are rendered by script: reveal them as they appear
+      var grid = document.getElementById('highlights-grid');
+      if (grid) {
+        new MutationObserver(function () {
+          grid.querySelectorAll('button:not(.reveal)').forEach(function (b, i) { b.classList.add('reveal'); b.style.setProperty('--rd', (i % 3) * 90 + 'ms'); io.observe(b); });
+        }).observe(grid, { childList: true });
+      }
+    })();
+  </script>
+  <script type="module" src="./scroll-expand-media.js"></script>
+  <script type="module" src="./experience-section.js"></script></body>
+</html>

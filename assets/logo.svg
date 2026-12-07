@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Yash Life logo">
+  <defs>
+    <linearGradient id="yl-g" x1="14" y1="12" x2="50" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#9A9A9A"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" stroke="url(#yl-g)" stroke-width="2"/>
+  <!-- Y whose stem turns into an L foot: a "YL" monogram -->
+  <path d="M19 17 L32 34 L45 17" stroke="url(#yl-g)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 34 V47 H46" stroke="url(#yl-g)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="49.5" cy="47" r="2.2" fill="#FFFFFF"/>
+</svg>
