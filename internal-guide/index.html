@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>PeoplePulse — Internal Guide</title>
+  <style>
+    :root { --bg:#0d0d0d; --panel:#151515; --card:#1b1b1b; --line:rgba(255,255,255,.12); --text:#f2f2f2; --muted:#a3a3a3; --accent:#ffffff; --warn:#f5c26b; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:24px; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    a { color:var(--text); }
+    .layout { display:grid; grid-template-columns:260px 1fr; min-height:100vh; }
+    nav { position:sticky; top:0; height:100vh; overflow:auto; padding:28px 22px; border-right:1px solid var(--line); background:var(--panel); }
+    nav .brand { font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    nav .tag { display:inline-block; margin-top:10px; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--warn); border:1px solid rgba(245,194,107,.4); padding:3px 9px; border-radius:999px; }
+    nav ol { list-style:none; padding:0; margin:24px 0 0; }
+    nav li { margin:0 0 6px; }
+    nav a { display:block; padding:6px 10px; border-radius:8px; color:var(--muted); text-decoration:none; font-size:14px; }
+    nav a:hover { color:var(--text); background:rgba(255,255,255,.05); }
+    main { padding:48px clamp(24px,5vw,72px) 96px; max-width:980px; }
+    .banner { background:rgba(245,194,107,.08); border:1px solid rgba(245,194,107,.35); color:#f7d89a; padding:14px 18px; border-radius:12px; font-size:14px; margin-bottom:36px; }
+    h1 { font-size:clamp(2rem,4vw,2.8rem); margin:0 0 10px; letter-spacing:-.02em; }
+    .lead { color:var(--muted); font-size:1.08rem; max-width:720px; margin:0 0 8px; }
+    section { padding:40px 0; border-top:1px solid var(--line); scroll-margin-top:24px; }
+    h2 { font-size:1.55rem; margin:0 0 14px; }
+    h3 { font-size:1.05rem; margin:26px 0 8px; }
+    p { margin:0 0 12px; color:#dcdcdc; }
+    ul { margin:0 0 14px; padding-left:20px; color:#dcdcdc; }
+    li { margin-bottom:6px; }
+    .muted { color:var(--muted); font-size:14px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin:18px 0; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
+    .card h4 { margin:0 0 6px; font-size:1rem; }
+    .card p, .card li { font-size:14px; color:var(--muted); }
+    table { width:100%; border-collapse:collapse; margin:14px 0 20px; font-size:14px; }
+    th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { color:var(--muted); font-weight:600; text-transform:uppercase; font-size:12px; letter-spacing:.08em; }
+    code { background:rgba(255,255,255,.08); padding:1px 6px; border-radius:6px; font-size:.92em; }
+    .note { border-left:3px solid var(--warn); padding:10px 14px; background:rgba(255,255,255,.03); border-radius:0 10px 10px 0; color:#e8e8e8; font-size:14px; margin:14px 0; }
+    footer { padding:32px 0 0; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
+    @media (max-width:860px) { .layout { grid-template-columns:1fr; } nav { position:static; height:auto; border-right:0; border-bottom:1px solid var(--line); } nav ol { display:flex; flex-wrap:wrap; gap:4px; } nav li { margin:0; } }
+  </style>
+</head>
+<body>
+<div class="layout">
+  <nav aria-label="Contents">
+    <div class="brand">PeoplePulse</div>
+    <ol>
+      <li><a href="#overview">1. Overview</a></li>
+      <li><a href="#access">2. Who can do what</a></li>
+      <li><a href="#screens">3. Dashboard screens</a></li>
+      <li><a href="#rules">4. Rules and definitions</a></li>
+      <li><a href="#records">5. Employee Records</a></li>
+      <li><a href="#letters">6. Letters and reports</a></li>
+      <li><a href="#data">7. HR data and history</a></li>
+      <li><a href="#reminders">8. Reminders and emails</a></li>
+      <li><a href="#security">9. Security and privacy</a></li>
+      <li><a href="#backups">10. Backups</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <h1>PeoplePulse Internal Guide</h1>
+    <p class="lead">Everything you need to know about PeoplePulse, DotStark's internal HR dashboard: what it does, who can use each part, the rules behind its numbers, and how to keep people's information safe.</p>
+
+    <section id="overview">
+      <h2>1. Overview</h2>
+      <p>PeoplePulse is an internal web app for DotStark. It brings people, projects, former employees and attrition into one place, and adds a calendar with birthdays, anniversaries and holidays, email reminders, a Data Library of HR documents, a Document Creator for official letters, and Employee Records for each hire's paperwork.</p>
+      <div class="grid">
+        <div class="card"><h4>Who it is for</h4><p>HR staff (full access) and managers or team members given a limited role.</p></div>
+        <div class="card"><h4>Where it runs</h4><p>In a web browser, at the company's PeoplePulse address. There is nothing to install.</p></div>
+        <div class="card"><h4>Where data is kept</h4><p>One shared database on the company's own server. Each change is saved as a numbered version.</p></div>
+      </div>
+    </section>
+
+    <section id="access">
+      <h2>2. Who can do what</h2>
+      <p>A <strong>role</strong> is a named set of permissions. Every page and every file is checked on the server, so hiding a button is never the only protection.</p>
+      <table>
+        <thead><tr><th>Role</th><th>What it includes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Admin (HR)</strong></td><td>Built in. Has every permission and cannot be edited. Manages user accounts.</td></tr>
+          <tr><td><strong>User</strong></td><td>Built in. Calendar and Creative Studio.</td></tr>
+          <tr><td>Custom roles</td><td>Made from the permission list by an Admin, and given to accounts in User management.</td></tr>
+        </tbody>
+      </table>
+      <h3>Permission areas</h3>
+      <ul>
+        <li>Calendar, and choosing who an event emails</li>
+        <li>HR dashboard: view and edit</li>
+        <li>Data Library: view and manage files</li>
+        <li>Letters: create letters and reports</li>
+        <li>Employee Records: view, and manage (upload, delete, add people)</li>
+        <li>Reminder recipients, user accounts, roles, and the activity log</li>
+      </ul>
+      <div class="note">Nobody can hand out access beyond their own. Only an Admin can change an Admin account. Team-based access (a manager sees only their own team) is planned but not yet built.</div>
+    </section>
+
+    <section id="screens">
+      <h2>3. Dashboard screens</h2>
+      <p>Every screen below reads the same people timeline, so the numbers always agree with each other.</p>
+      <div class="grid">
+        <div class="card"><h4>At a glance</h4><p>People, joined, left, attrition so far, contracts ending and probations ending. Each shows an arrow against last month (or last year for attrition).</p></div>
+        <div class="card"><h4>Probation and contract watch</h4><p>Who is in probation or on a contract that is ending soon. Email alerts are described in section 8.</p></div>
+        <div class="card"><h4>Birthdays and anniversaries</h4><p>Upcoming celebrations, with a greeting card: three styles, editable message, download as an image or copy the text. Nothing is sent automatically.</p></div>
+        <div class="card"><h4>Org chart</h4><p>Built from each person's "Reports to" field. Managers who cannot be matched to one person appear as grey boxes.</p></div>
+        <div class="card"><h4>Bench status</h4><p>Who is working on a project and who is on the bench, with how long each person has waited.</p></div>
+        <div class="card"><h4>Projects</h4><p>Ongoing, closed and on-hold projects, with their teams. Closed projects are listed newest first.</p></div>
+        <div class="card"><h4>Attrition</h4><p>Leavers in the year as a share of the average team size. Method in section 4.</p></div>
+        <div class="card"><h4>Former employees</h4><p>Past staff with last working day and reason for leaving. Use "Mark as left" from a person's pop-up.</p></div>
+        <div class="card"><h4>Calendar</h4><p>Holidays, birthdays, anniversaries and events, with reminders.</p></div>
+        <div class="card"><h4>Data Library</h4><p>Official HR documents and templates. Used by the Document Creator.</p></div>
+        <div class="card"><h4>Creative Studio</h4><p>Drafts social posts with AI. Anything generated is a draft that a person must review before use.</p></div>
+        <div class="card"><h4>Ask PeoplePulse</h4><p>A chat button (bottom right, or Ctrl+K) that answers questions from the data already on screen. It uses fixed rules, not an AI service, so nothing leaves the system. It only shows what your account can already see.</p></div>
+      </div>
+      <h3>Handy tools on every page</h3>
+      <ul>
+        <li><strong>Jump to</strong> bar: moves quickly around the long dashboard page.</li>
+        <li><strong>Live refresh:</strong> if someone else changes the data, your screen refreshes itself when you are not typing. Otherwise a Refresh bar appears.</li>
+        <li><strong>Edit mode:</strong> add, change or delete people, projects and holidays. Renaming a person or project updates the lists that refer to them.</li>
+      </ul>
+    </section>
+
+    <section id="rules">
+      <h2>4. Rules and definitions</h2>
+      <p>These rules decide the numbers and lists on the dashboard. If a figure looks wrong, check it against this section first.</p>
+      <table>
+        <thead><tr><th>Topic</th><th>Rule</th></tr></thead>
+        <tbody>
+          <tr><td>Attrition</td><td>People who left during the year, divided by the average team size that year. Average team size = (team on 1 January + team at year end) ÷ 2. The current year runs to today. Former employees with no last working day cannot be placed and are listed until their dates are filled in.</td></tr>
+          <tr><td>Probation (employees)</td><td>Six months from the joining date. Extensions are not recorded in the system.</td></tr>
+          <tr><td>Probation and contract (interns and trainees)</td><td>Their contract end date is used instead of probation.</td></tr>
+          <tr><td>Probation alerts</td><td>Warnings at 15, 7 and 0 days before the end.</td></tr>
+          <tr><td>Contract alerts</td><td>Warnings at 30, 15, 7 and 0 days before the end.</td></tr>
+          <tr><td>Bench</td><td>A current person with no project on their record is "on the bench". Interns and trainees whose contract has ended, and people not yet joined, are not counted.</td></tr>
+          <tr><td>Time on bench</td><td>Counted from the "On bench since" date if it is set. Otherwise it is counted from the joining date, and marked "from joining".</td></tr>
+          <tr><td>Probation status lists</td><td>Four lists for employees, interns and trainees: completed, still in probation, left before completing, and cannot be told yet. Former interns and trainees, and records with missing dates, are "cannot be told".</td></tr>
+          <tr><td>Anniversaries and reminders</td><td>Use the joining date from the people list. Former employees are skipped.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="records">
+      <h2>5. Employee Records</h2>
+      <p>HR-only page for keeping one document folder per hired person. People are found by name or employee ID from the shared HR data. Former staff appear behind a checkbox.</p>
+      <h3>Document checklist</h3>
+      <table>
+        <thead><tr><th>Group</th><th>Documents</th></tr></thead>
+        <tbody>
+          <tr><td>Proof of education</td><td>Class 10th, Class 12th, graduation, post-graduation or diploma</td></tr>
+          <tr><td>Identity</td><td>PAN and Aadhaar (both mandatory), 2 passport photographs</td></tr>
+          <tr><td>Residence</td><td>Passport or Aadhaar, rental agreement</td></tr>
+          <tr><td>Work</td><td>Appointment letters of the last 2 employers, last 3 payslips, last 3 bank statements</td></tr>
+          <tr><td>Activity</td><td>Relieving or experience letter, proof of resignation acceptance</td></tr>
+          <tr><td>DotStark official documents</td><td>Filed here but not counted in the progress figure</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>Mark a document <strong>Not applicable</strong> if it does not apply (for example, a fresher has no experience letter). PAN and Aadhaar can never be marked not applicable.</li>
+        <li>The list shows done/total. A red flag appears while PAN or Aadhaar is missing.</li>
+        <li>Files: PDF, JPG, PNG, WEBP or Word, up to 25 MB each. File type is taken from the file extension, never from what the browser claims.</li>
+      </ul>
+      <h3>Adding someone who is not in the HR dashboard yet</h3>
+      <ul>
+        <li>Use <strong>Add employee</strong>: name, type (Employee, Intern or Trainee), optional designation and joining date, and optional ID. If no ID is given, one is created automatically (for example <code>MAN-001</code>).</li>
+        <li>An ID that is already used in the HR data, by another added person, or by someone with documents is refused.</li>
+        <li>Name and details can be edited, but the ID cannot.</li>
+        <li>If the same ID later appears in the HR data, the HR entry is used and the hand-added entry is hidden. Documents stay under that ID.</li>
+      </ul>
+      <h3>Deleting an employee</h3>
+      <p>Delete employee removes the person and all their uploaded documents in one step. The page asks first and states how many documents will be removed. Deletion cannot be undone. People from the HR dashboard are never changed from this page.</p>
+      <h3>ZIP downloads and uploads</h3>
+      <ul>
+        <li><strong>Download all as ZIP</strong> packs every saved document into one file. <strong>Download this folder as ZIP</strong> packs just one person's documents.</li>
+        <li>Inside the ZIP, each person has a folder named <code>Name (ID)</code>, then one folder per document type.</li>
+        <li><strong>Fill from a ZIP file</strong> (HR with manage permission): upload one person's ZIP. The system suggests a document type for each file. Review the list, fix any types, untick files you don't want, and only then save. Nothing is saved before you confirm.</li>
+        <li>Refused automatically: hidden or system files, password-protected files, unsafe file paths, and ZIPs that unpack to more than 300 MB.</li>
+      </ul>
+      <div class="note"><strong>These are identity documents.</strong> Anyone holding a downloaded ZIP holds the documents unprotected. Keep ZIPs off shared drives and delete them when finished.</div>
+      <h3>Who can see and change Employee Records</h3>
+      <p>Viewing requires the records view permission. Uploading, deleting, marking not applicable, and adding or editing people require the records manage permission. Both are HR-only by default. Every view, download, upload and deletion is logged.</p>
+    </section>
+
+    <section id="letters">
+      <h2>6. Letters and reports</h2>
+      <h3>Document Creator</h3>
+      <p>Fills DotStark's official Word templates. Pick a letter type, read its short "How to fill this letter" guide, enter the details that change, check the live preview, then download Word or PDF. Every created letter is saved in the history (admin only).</p>
+      <table>
+        <thead><tr><th>Letter types</th></tr></thead>
+        <tbody>
+          <tr><td>Appointment, appraisal, NDA/NCA, internship offer, relieving and experience, trainee certificate, intern certificate, and a custom letter on the plain letterhead</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>The wording and layout come from the official Word templates. The system fills in the marked fields only.</li>
+        <li><strong>Appointment salary breakup:</strong> calculated from annual CTC by default. Employer PF, employee PF and employee ESI are editable (defaults 1800, 1800 and 0). HR can type their own table or leave it out.</li>
+        <li><strong>PDF:</strong> converted from the saved Word file. If the conversion service is down, Word still works and the PDF button shows a clear message.</li>
+        <li>To change official wording, edit the original Word letter in the Data Library, then ask the system administrator to refresh the templates.</li>
+      </ul>
+      <h3>Monthly HR report</h3>
+      <p>Builds the report in the browser and puts it on the company letterhead as Word or PDF.</p>
+      <h3>Downloads</h3>
+      <p>Bench, probation and project lists can be downloaded as Word, PDF or Excel (CSV).</p>
+    </section>
+
+    <section id="data">
+      <h2>7. HR data and history</h2>
+      <ul>
+        <li>People, joining dates, birthdays, former employees, projects, skills and holidays are saved in one shared copy on the server.</li>
+        <li>Every save creates a numbered version, and old versions are kept. HR can view the history and restore an earlier version.</li>
+        <li>The reminder emails and the calendar read the same shared copy. What HR edits is what gets emailed.</li>
+        <li>The first time an HR editor opens the dashboard, a one-time banner offers to save the data currently on screen to the shared database.</li>
+      </ul>
+      <div class="note">Only one person can save at a time. Two saves made at once cannot overwrite each other.</div>
+    </section>
+
+    <section id="reminders">
+      <h2>8. Reminders and emails</h2>
+      <ul>
+        <li><strong>Probation and contract emails:</strong> HR receives one email at 10:30 when a date first enters an alert window. Each window is emailed once.</li>
+        <li><strong>Calendar reminders:</strong> sent to the recipients chosen for each event. Only people with calendar management rights can choose who an event emails.</li>
+        <li><strong>Greeting cards:</strong> never sent automatically. HR downloads or copies them and sends them personally.</li>
+        <li>Emails are sent through the company's email service. A failed send is logged and does not repeat.</li>
+      </ul>
+    </section>
+
+    <section id="security">
+      <h2>9. Security and privacy</h2>
+      <ul>
+        <li><strong>Sign-in:</strong> passwords are never stored in plain text. Repeated wrong passwords lock the account for 15 minutes.</li>
+        <li><strong>Two-step sign-in:</strong> optional for each person. Set it up from the Two-step sign-in button next to Log out, using an authenticator app. Eight one-time recovery codes are given at setup. Keep them safe.</li>
+        <li><strong>Lost phone:</strong> HR can reset two-step sign-in for an account from User management.</li>
+        <li><strong>Activity log:</strong> sign-ins, failed attempts, password changes, user and role changes, HR data changes, letters, uploads and reminders are recorded. Passwords are never recorded.</li>
+        <li><strong>Personal identifiers:</strong> do not paste PAN, Aadhaar or bank details into notes, the chat, or any other field outside the Employee Records checklist.</li>
+        <li><strong>Screen privacy:</strong> lock your screen when you step away, and sign out on shared computers.</li>
+      </ul>
+    </section>
+
+    <section id="backups">
+      <h2>10. Backups</h2>
+      <ul>
+        <li>The live database and documents are backed up every day, and the last 30 daily backups are kept.</li>
+        <li>Every backup is also copied to an encrypted offsite location, so a lost laptop does not mean lost data.</li>
+        <li>The backup passphrase is kept in the company password manager. Without it, the offsite copies cannot be opened. Make sure at least two HR members can access it.</li>
+        <li>A failed offsite copy is logged and reported. The local backup is not affected.</li>
+        <li><strong>Restore:</strong> restoring is done by the system administrator into a separate copy. It never overwrites the live site by accident.</li>
+      </ul>
+    </section>
+
+
+    <footer>Last updated 10 December 2026.</footer>
+  </main>
+</div>
+</body>
+</html>
